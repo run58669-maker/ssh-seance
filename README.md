@@ -4,12 +4,12 @@ A resurrection of [SSHTron](https://github.com/zachlatta/sshtron) (2016, Go, MIT
 
 Same engine, two doors:
 
-- **SSH door:** `npm start`, then `ssh -p 2222 localhost`.
-- **Web door:** play in the browser against bots (link coming).
+- **Web door (the product):** play in the browser, one human against three bots, no install (link coming when it is deployed).
+- **SSH door (local demo, stretch goal, not built yet):** a local server on `127.0.0.1:2222` for up to four players, who join between rounds. There is no `npm start` yet.
 
 Crash and you come back as a ghost that replays your last seconds. The living have to steer around you.
 
-Status: spec written (`.kiro/specs/seance/`); project skeleton, engine types and the seeded generator are in. The game itself is not playable yet.
+Status (2026-11-26): scope shrunk to the browser game plus a local SSH demo. Spec v2 is in `.kiro/specs/seance/` with the plan and its two gates: a playable web loop on the evening of 12/2 and a feature freeze on the evening of 12/3; if the first gate is missed, the project stops. The project skeleton, engine types, the seeded generator and spawning are in. The game itself is not playable yet.
 
 ## Develop
 
@@ -24,7 +24,7 @@ npm run lint      # includes the module-boundary rules from .kiro/steering/tech.
 
 | Part | Written by |
 |---|---|
-| Steering, requirements, design, tasks (`.kiro/`) | Claude |
+| Steering, requirements, design, tasks (`.kiro/`): v1, and the v2 rewrite of 2026-11-26 | Claude |
 | Task 1.1 skeleton (package.json, tsconfig, Vitest, ESLint boundaries) | Claude, not run in Kiro |
 | Task 2.1 `src/engine/types.ts` | Claude, not run in Kiro |
 | Task 2.2 `src/engine/rng.ts` and its tests | Claude, not run in Kiro |

@@ -30,6 +30,7 @@ npm run lint      # includes the module-boundary rules from .kiro/steering/tech.
 | Task 2.2 `src/engine/rng.ts` and its tests | Claude, not run in Kiro |
 | Task 3.1 `src/engine/spawn.ts` and its tests | Kiro (spec task, execution 3fe4e2d3…), reviewed by Claude, committed unchanged |
 | Task 3.2 `src/engine/game.ts` (`newGame`, `newRound`) and its tests | Kiro (spec task, execution b14e4262…), reviewed by Claude, committed unchanged |
+| Task 4.1 `src/engine/cells.ts` (cell and heading helpers) and `src/engine/step.ts` (turns, movement, trail, tick) and their tests | Claude, not run in Kiro: Kiro had the first try until 11/28 08:03 and was not opened in that time |
 
 Tasks run in Kiro will be added here with their execution ids as they happen.
 

@@ -59,7 +59,8 @@ Manual walk: when headless Chrome cannot start (free RAM under 600 MB, or the br
     - Owner: Kiro, else Claude from 12/2 15:03. Needs: nothing.
     - Done when: `grep -n "slice(0, 4)" src/engine/spawn.ts` prints nothing. The doc comment above `spawnRiders` no longer says excess specs are ignored. `npx vitest run src/engine/spawn.test.ts src/engine/game.test.ts` passes with new tests: `spawnRiders` with 5 specs throws RangeError, with 0 specs throws RangeError (message `spawnRiders: 1 to 4 riders, got N`), with 4 and with 2 specs behaves as before; `newGame(1, <5 riders>)` throws RangeError; `newRound` of a state with 5 riders throws RangeError. Checks C.
 - [ ] 4. Step
-  - [ ] 4.1 `cells.ts` helpers, `step.ts` turns, reversal rule, movement and trail _Requirements: 1.1, 1.2, 1.3_
+  - [x] 4.1 `cells.ts` helpers, `step.ts` turns, reversal rule, movement and trail _Requirements: 1.1, 1.2, 1.3_
+    - Written by Claude, not run in Kiro: Kiro had the first try until 11/28 08:03 and was not opened in that time.
     - Files: `src/engine/cells.ts`, `src/engine/cells.test.ts`, `src/engine/step.ts`, `src/engine/step.test.ts`.
     - Owner: Kiro, else Claude from 11/28 08:03. Needs: nothing.
     - Scope: `cellKey`, `ahead`, `isReverse`, `turnLeft`, `turnRight`, `inArena` as in design; `step` steps 1, 2, the movement half of 5, and the tick increment of 8, in phase `playing` only. No crash logic and no round end yet.

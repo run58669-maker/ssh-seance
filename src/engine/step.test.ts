@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { newGame } from './game'
 import { step } from './step'
 import { type GameState, type Rider } from './types'
 
@@ -229,6 +230,105 @@ describe('step: crashes (Req 1.4, 1.5)', () => {
     const twice = step(once, { a: 'up' })
     expect(byId(twice, 'a').alive).toBe(false)
     expect(byId(twice, 'a').head).toEqual({ x: 59, y: 10 })
+  })
+})
+
+describe('step: round end and intermission (Req 1.6, 1.7)', () => {
+  const THREE = [
+    { id: 'a', color: 1, isBot: false },
+    { id: 'b', color: 2, isBot: true },
+    { id: 'c', color: 3, isBot: true },
+  ]
+
+  /** A game from newGame(1, ...) with its riders put on the given cells and headings. */
+  function placed(places: Record<string, [number, number, Rider['dir']]>): GameState {
+    const game = newGame(1, THREE)
+    return {
+      ...game,
+      riders: game.riders.map((r) => {
+        const place = places[r.id]
+        if (!place) return { ...r, alive: false, trail: [] }
+        const [x, y, dir] = place
+        return { ...r, head: { x, y }, dir, trail: [{ x, y }] }
+      }),
+    }
+  }
+
+  /** `a` hits the right wall on the next tick and `b` is left alone. */
+  function aboutToEnd(): GameState {
+    return placed({ a: [59, 10, 'right'], b: [30, 12, 'up'] })
+  }
+
+  it('when one rider is left alive after a tick, phase is intermission, winner is that rider and intermissionLeft is 30', () => {
+    const next = step(aboutToEnd(), {})
+    expect(next.phase).toBe('intermission')
+    expect(next.winner).toBe('b')
+    expect(next.intermissionLeft).toBe(30)
+    expect(next.tick).toBe(1)
+    expect(byId(next, 'b').head).toEqual({ x: 30, y: 11 })
+  })
+
+  it('while two riders are alive the phase stays playing and there is no winner', () => {
+    const next = step(placed({ a: [10, 10, 'right'], b: [30, 12, 'up'], c: [59, 5, 'right'] }), {})
+    expect(byId(next, 'c').alive).toBe(false)
+    expect(next.phase).toBe('playing')
+    expect(next.winner).toBeNull()
+    expect(next.intermissionLeft).toBe(0)
+  })
+
+  it('when the last two riders crash together, winner is null', () => {
+    const next = step(placed({ a: [10, 10, 'right'], b: [12, 10, 'left'] }), {})
+    expect(next.riders.filter((r) => r.alive)).toEqual([])
+    expect(next.phase).toBe('intermission')
+    expect(next.winner).toBeNull()
+    expect(next.intermissionLeft).toBe(30)
+  })
+
+  it('during intermission heads and trails do not change and inputs are ignored', () => {
+    const ended = step(aboutToEnd(), {})
+    const one = step(ended, { b: 'left', a: 'up' })
+    expect(one.riders).toEqual(ended.riders)
+    const two = step(one, {})
+    expect(two.riders).toEqual(ended.riders)
+    const three = step(two, { b: 'up' })
+    expect(three.phase).toBe('intermission')
+    expect(three.riders).toEqual(ended.riders)
+    expect(three.winner).toBe('b')
+  })
+
+  it('each intermission step lowers intermissionLeft by 1 and adds 1 to tick', () => {
+    const ended = step(aboutToEnd(), {})
+    const one = step(ended, {})
+    const two = step(one, {})
+    expect([one.intermissionLeft, two.intermissionLeft]).toEqual([29, 28])
+    expect([one.tick, two.tick]).toEqual([ended.tick + 1, ended.tick + 2])
+  })
+
+  it('after 29 intermission steps the round has not changed', () => {
+    let state = step(aboutToEnd(), {})
+    for (let i = 0; i < 29; i += 1) state = step(state, {})
+    expect(state.phase).toBe('intermission')
+    expect(state.intermissionLeft).toBe(1)
+    expect(state.round).toBe(1)
+  })
+
+  it('after exactly 30 intermission steps round is 1 higher, phase is playing, every rider is alive and ghosts is empty', () => {
+    let state = step(aboutToEnd(), {})
+    for (let i = 0; i < 30; i += 1) state = step(state, {})
+    expect(state.round).toBe(2)
+    expect(state.phase).toBe('playing')
+    expect(state.riders.map((r) => r.id).sort()).toEqual(['a', 'b', 'c'])
+    expect(state.riders.every((r) => r.alive)).toBe(true)
+    expect(state.ghosts).toEqual([])
+    expect(state.winner).toBeNull()
+    expect(state.intermissionLeft).toBe(0)
+  })
+
+  it('an intermission step leaves the input state as it was', () => {
+    const ended = step(aboutToEnd(), {})
+    const copy: unknown = JSON.parse(JSON.stringify(ended))
+    step(ended, { b: 'left' })
+    expect(ended).toEqual(copy)
   })
 })
 

@@ -71,7 +71,8 @@ Manual walk: when headless Chrome cannot start (free RAM under 600 MB, or the br
     - Owner: Kiro, else Claude from 11/28 08:03. Needs: 4.1.
     - Scope: `blockedCells(state)` with rider trails only (ghosts are added in 5.2); `step` steps 3 and 4 and the crash half of 5. Tests do not assert anything about a crashed rider's trail.
     - Done when: `npx vitest run src/engine/cells.test.ts src/engine/step.test.ts` passes with new tests named: blockedCells holds every trail cell of every rider and nothing else; a rider moving right at x=59 crashes; moving up at y=0, down at y=23 and left at x=0 crash; moving into its own trail crashes; moving into another rider's trail crashes; two riders whose next heads are the same cell both crash; two adjacent riders facing each other (they would swap cells) both crash; a rider not involved still moves; a crashed rider has `alive` false and an unchanged head. All tests from 4.1 still pass. Checks C.
-  - [ ] 4.3 round end, 30-tick intermission, automatic new round _Requirements: 1.6, 1.7_
+  - [x] 4.3 round end, 30-tick intermission, automatic new round _Requirements: 1.6, 1.7_
+    - Written by Claude, not run in Kiro: Kiro had the first try until 11/28 08:03 and was not opened in that time.
     - Files: `src/engine/step.ts`, `src/engine/step.test.ts`.
     - Owner: Kiro, else Claude from 11/28 08:03. Needs: 4.2.
     - Scope: `step` step 8 (phase, `intermissionLeft`, `winner`) and the `intermission` phase, ending in `newRound`. Tests build states by hand from `newGame(1, <riders>)`.

@@ -1,9 +1,9 @@
 // One tick of the game (design.md, "Engine", step.ts).
-// Built so far (tasks 4.1 and 4.2): turns, the next head, crashes, movement with the trail,
-// and the tick count, in phase `playing`. The end of a round, intermission and ghosts come
-// with later tasks.
+// Built so far (tasks 4.1 to 4.3): turns, the next head, crashes, movement with the trail,
+// the tick count, the end of a round and the intermission. Ghosts come with task 5.2.
 
 import { ahead, blockedCells, cellKey, inArena, isReverse } from './cells'
+import { newRound } from './game'
 import { type Cell, type Dir, type GameState, type Inputs, type Rider } from './types'
 
 /**
@@ -11,8 +11,8 @@ import { type Cell, type Dir, type GameState, type Inputs, type Rider } from './
  * of `state` that differs in the result is shared with it.
  */
 export function step(state: GameState, inputs: Inputs): GameState {
-  if (state.phase !== 'playing') {
-    return state
+  if (state.phase === 'intermission') {
+    return stepIntermission(state)
   }
 
   // Steps 1 and 2: the heading and the next head of every living rider.
@@ -50,5 +50,32 @@ export function step(state: GameState, inputs: Inputs): GameState {
     return { ...rider, dir, head: next, trail: [...rider.trail, { x: next.x, y: next.y }] }
   })
 
-  return { ...state, riders, tick: state.tick + 1 }
+  // Step 8: the tick count, and the end of the round when at most one rider is left (Req 1.6).
+  const moved: GameState = { ...state, riders, tick: state.tick + 1 }
+  const living = riders.filter((rider) => rider.alive)
+  if (living.length > 1) {
+    return moved
+  }
+  return {
+    ...moved,
+    phase: 'intermission',
+    intermissionLeft: INTERMISSION_TICKS,
+    winner: living[0]?.id ?? null,
+  }
+}
+
+/** How many ticks the result of a round stays on screen before the next round starts. */
+export const INTERMISSION_TICKS = 30
+
+/**
+ * One tick of the pause between rounds (Req 1.7): inputs are not read and riders do not move.
+ * When the count reaches 0 the result is the next round.
+ */
+function stepIntermission(state: GameState): GameState {
+  const waited: GameState = {
+    ...state,
+    tick: state.tick + 1,
+    intermissionLeft: state.intermissionLeft - 1,
+  }
+  return waited.intermissionLeft <= 0 ? newRound(waited) : waited
 }

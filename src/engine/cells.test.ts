@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { ahead, cellKey, inArena, isReverse, turnLeft, turnRight } from './cells'
-import { type Dir } from './types'
+import { ahead, blockedCells, cellKey, inArena, isReverse, turnLeft, turnRight } from './cells'
+import { type Dir, type GameState, type Rider } from './types'
 
 const DIRS: Dir[] = ['up', 'down', 'left', 'right']
 
@@ -71,6 +71,52 @@ describe('turnLeft and turnRight', () => {
     for (const d of DIRS) {
       expect(turnRight(turnLeft(d))).toBe(d)
     }
+  })
+})
+
+describe('blockedCells', () => {
+  function state(riders: Rider[]): GameState {
+    return {
+      width: 60,
+      height: 24,
+      tick: 3,
+      round: 1,
+      riders,
+      ghosts: [],
+      phase: 'playing',
+      intermissionLeft: 0,
+      winner: null,
+      rng: 1,
+    }
+  }
+
+  function rider(id: string, alive: boolean, cells: [number, number][]): Rider {
+    const trail = cells.map(([x, y]) => ({ x, y }))
+    const last = trail[trail.length - 1] ?? { x: 0, y: 0 }
+    return { id, color: 1, head: { x: last.x, y: last.y }, dir: 'up', alive, trail, isBot: false }
+  }
+
+  it('blockedCells holds every trail cell of every rider and nothing else', () => {
+    const blocked = blockedCells(
+      state([
+        rider('a', true, [
+          [1, 1],
+          [2, 1],
+          [3, 1],
+        ]),
+        rider('b', true, [[58, 22]]),
+        rider('dead', false, [
+          [7, 7],
+          [7, 8],
+        ]),
+      ]),
+    )
+    expect([...blocked].sort()).toEqual(['1,1', '2,1', '3,1', '58,22', '7,7', '7,8'].sort())
+  })
+
+  it('blockedCells is empty when no rider has a trail', () => {
+    expect(blockedCells(state([rider('a', false, [])])).size).toBe(0)
+    expect(blockedCells(state([])).size).toBe(0)
   })
 })
 

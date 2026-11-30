@@ -65,7 +65,8 @@ Manual walk: when headless Chrome cannot start (free RAM under 600 MB, or the br
     - Owner: Kiro, else Claude from 11/28 08:03. Needs: nothing.
     - Scope: `cellKey`, `ahead`, `isReverse`, `turnLeft`, `turnRight`, `inArena` as in design; `step` steps 1, 2, the movement half of 5, and the tick increment of 8, in phase `playing` only. No crash logic and no round end yet.
     - Done when: `npx vitest run src/engine/cells.test.ts src/engine/step.test.ts` passes with tests named: ahead for each of the 4 headings; isReverse true for the 4 opposite pairs and false for equal and perpendicular pairs; turnLeft and turnRight each cycle through all four headings; inArena true for (0,0) and (59,23), false for (-1,0), (60,0), (0,-1), (0,24); a turn is applied; a reverse is ignored; an undefined input keeps the heading; an input for a dead or unknown id is ignored; the head moves one cell; the trail grows by one and its last cell equals the new head; a dead rider is unchanged; tick grows by 1; the input state deep-equals a copy `JSON.parse(JSON.stringify(state))` taken before the call (not `structuredClone`, which `tsconfig.json` does not type without the DOM lib); the head object of the input state is not mutated. Checks C.
-  - [ ] 4.2 `blockedCells` and collisions: wall, trail, head-on _Requirements: 1.4, 1.5_
+  - [x] 4.2 `blockedCells` and collisions: wall, trail, head-on _Requirements: 1.4, 1.5_
+    - Written by Claude, not run in Kiro: Kiro had the first try until 11/28 08:03 and was not opened in that time.
     - Files: `src/engine/cells.ts`, `src/engine/cells.test.ts`, `src/engine/step.ts`, `src/engine/step.test.ts`.
     - Owner: Kiro, else Claude from 11/28 08:03. Needs: 4.1.
     - Scope: `blockedCells(state)` with rider trails only (ghosts are added in 5.2); `step` steps 3 and 4 and the crash half of 5. Tests do not assert anything about a crashed rider's trail.

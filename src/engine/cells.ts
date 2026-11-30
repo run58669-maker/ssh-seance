@@ -1,6 +1,6 @@
 // Pure cell and heading helpers (design.md, "Engine", cells.ts).
 
-import { ARENA_HEIGHT, ARENA_WIDTH, type Cell, type Dir } from './types'
+import { ARENA_HEIGHT, ARENA_WIDTH, type Cell, type Dir, type GameState } from './types'
 
 /** The key of a cell in a set or a map: "x,y". */
 export function cellKey(c: Cell): string {
@@ -41,4 +41,18 @@ export function turnRight(d: Dir): Dir {
 /** True when `c` is inside the arena: x in 0..59 and y in 0..23. */
 export function inArena(c: Cell): boolean {
   return c.x >= 0 && c.x < ARENA_WIDTH && c.y >= 0 && c.y < ARENA_HEIGHT
+}
+
+/**
+ * The keys of the cells a rider cannot enter: every trail cell of every rider.
+ * Walls are not in the set; callers test `inArena`. Ghost cells are added in task 5.2.
+ */
+export function blockedCells(state: GameState): Set<string> {
+  const blocked = new Set<string>()
+  for (const rider of state.riders) {
+    for (const cell of rider.trail) {
+      blocked.add(cellKey(cell))
+    }
+  }
+  return blocked
 }

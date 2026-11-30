@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { newGame } from '../engine/game'
+import { render } from '../render/ansi'
 import { ansiToHtml, xterm256 } from './ansiHtml'
 
 const ESC = '\u001b'
@@ -171,5 +173,16 @@ describe('ansiToHtml', () => {
   it('the same input gives the same output', () => {
     const text = `${ESC}[H${fg(51)}█${R} a<b\r\n${dimFg(196)}░${R}`
     expect(ansiToHtml(text)).toBe(ansiToHtml(text))
+  })
+
+  it('ansiToHtml(render(newGame(1, <4 riders>), "you")) has 28 lines', () => {
+    const riders = [
+      { id: 'you', color: 51, isBot: false },
+      { id: 'red', color: 196, isBot: true },
+      { id: 'gold', color: 220, isBot: true },
+      { id: 'pink', color: 201, isBot: true },
+    ]
+    const html = ansiToHtml(render(newGame(1, riders), 'you'))
+    expect(html.split('\n')).toHaveLength(28)
   })
 })

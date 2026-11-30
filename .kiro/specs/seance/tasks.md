@@ -103,7 +103,8 @@ Manual walk: when headless Chrome cannot start (free RAM under 600 MB, or the br
     - Files: `src/bots/simple.ts`, `src/bots/simple.test.ts`.
     - Owner: Claude. Needs: 4.2.
     - Done when: `npx vitest run src/bots/simple.test.ts` passes with tests named: outside phase `playing` the result is `{ inputs: {}, rng: state.rng }`; the same state gives the same result; a heading is never the reverse of the rider's `dir`; only living bots get an entry; the chosen heading's score equals the maximum candidate score, unless the 1-in-20 side turn fired (checked over at least 50 states reached by driving 4 bots from seeds 1 to 5 with `step`, recomputing scores in the test); a bot one cell from a wall turns; in a one-wide corridor it takes the only free heading; the returned rng differs from `state.rng` whenever a tie or a straight-ahead draw happened; the input state is not mutated. Checks C.
-  - [ ] 7.2 `advanceWithBots(state, humanInputs)`, replaces v1's impossible "alone survives 100 ticks" _Requirements: 1.6, 6.1, 6.2_
+  - [x] 7.2 `advanceWithBots(state, humanInputs)`, replaces v1's impossible "alone survives 100 ticks" _Requirements: 1.6, 6.1, 6.2_
+    - Written by Claude, not run in Kiro: the task is Claude's (see Owner below).
     - Files: `src/bots/advance.ts`, `src/bots/advance.test.ts`.
     - Owner: Claude. Needs: 4.3, 7.1.
     - Done when: `npx vitest run src/bots/advance.test.ts` passes with tests named: it equals `step({ ...state, rng }, { ...humanInputs, ...bot inputs })` for a fixed state; human inputs for a human rider are applied; a bot is never steered by `humanInputs`; the same inputs twice give equal results; for seeds 1 to 5, four bots driven only by `advanceWithBots` reach phase `intermission` within 720 steps and reach round 2 within 30 more steps. Checks C.

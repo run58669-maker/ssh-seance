@@ -98,7 +98,8 @@ Manual walk: when headless Chrome cannot start (free RAM under 600 MB, or the br
     - Owner: Kiro only (cut if Kiro cannot run before 12/3 15:03). Needs: 5.2, 7.2.
     - Done when: `npx vitest run src/bots/replay.property.test.ts` passes. For arbitrary seeds and human input logs, two runs of `advanceWithBots` from `newGame(seed, <4 riders, one human>)` give equal state sequences (`toEqual` after every step, 100 to 400 steps). Only that file is added. New `tasks.meta.json` key. Checks C.
 - [ ] 7. Bots
-  - [ ] 7.1 `botInputs(state)` look-ahead with seeded tie-break _Requirements: 6.1_
+  - [x] 7.1 `botInputs(state)` look-ahead with seeded tie-break _Requirements: 6.1_
+    - Written by Claude, not run in Kiro: the task is Claude's (see Owner below).
     - Files: `src/bots/simple.ts`, `src/bots/simple.test.ts`.
     - Owner: Claude. Needs: 4.2.
     - Done when: `npx vitest run src/bots/simple.test.ts` passes with tests named: outside phase `playing` the result is `{ inputs: {}, rng: state.rng }`; the same state gives the same result; a heading is never the reverse of the rider's `dir`; only living bots get an entry; the chosen heading's score equals the maximum candidate score, unless the 1-in-20 side turn fired (checked over at least 50 states reached by driving 4 bots from seeds 1 to 5 with `step`, recomputing scores in the test); a bot one cell from a wall turns; in a one-wide corridor it takes the only free heading; the returned rng differs from `state.rng` whenever a tie or a straight-ahead draw happened; the input state is not mutated. Checks C.

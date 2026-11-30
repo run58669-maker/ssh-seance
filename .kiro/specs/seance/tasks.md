@@ -82,7 +82,8 @@ Manual walk: when headless Chrome cannot start (free RAM under 600 MB, or the br
     - Owner: Kiro only (cut if Kiro cannot run before 12/3 15:03). Needs: 4.2 (P1, P2 and P5 hold from 4.2 on; 4.3 and 5.2 only add crashes and rounds).
     - Done when: `npx vitest run src/engine/step.property.test.ts` passes. With fast-check over arbitrary seeds and input logs of 50 to 300 ticks for 4 riders (numRuns 100): P1 a living rider's trail never has a duplicate cell; P2 no two living riders share a head cell after any step; P5 a reverse input never changes `dir`. Only that file is added; anything Kiro changes under `src/` outside it is restored with `git restore`. `tasks.meta.json` has a new `executionHistory` key for this line. Checks C.
 - [ ] 5. Ghosts
-  - [ ] 5.1 `ghost.ts`: `makeGhost`, `advanceGhost`, `ghostCells` _Requirements: 2.1, 2.2, 2.3, 2.4, 2.6_
+  - [x] 5.1 `ghost.ts`: `makeGhost`, `advanceGhost`, `ghostCells` _Requirements: 2.1, 2.2, 2.3, 2.4, 2.6_
+    - Written by Claude, not run in Kiro: the task is Claude's (see Owner below).
     - Files: `src/engine/ghost.ts`, `src/engine/ghost.test.ts`.
     - Owner: Claude (pure helpers the renderer needs; written early so the page can show ghosts). Needs: nothing.
     - Done when: `npx vitest run src/engine/ghost.test.ts` passes with tests named: a 25-cell trail gives a path of the last 20 cells, oldest first; a 3-cell trail gives all 3; `pos` starts at 0; advance wraps from the last index to 0; `ghostCells` at pos 0 is only the first cell; at pos 2 it is cells 0 to 2; at pos 6 it is cells 2 to 6; at pos 19 on a 20-cell path it is cells 15 to 19; a 1-cell path gives that one cell; the inputs are not mutated. Checks C.

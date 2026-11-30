@@ -33,6 +33,7 @@ npm run lint      # includes the module-boundary rules from .kiro/steering/tech.
 | Task 4.1 `src/engine/cells.ts` (cell and heading helpers) and `src/engine/step.ts` (turns, movement, trail, tick) and their tests | Claude, not run in Kiro: Kiro had the first try until 11/28 08:03 and was not opened in that time |
 | Task 4.2 `blockedCells` in `src/engine/cells.ts` and crashes in `src/engine/step.ts` (wall, trail, same cell) and their tests | Claude, not run in Kiro: Kiro had the first try until 11/28 08:03 and was not opened in that time |
 | Task 4.3 round end, 30-tick intermission and the automatic new round in `src/engine/step.ts`, and their tests | Claude, not run in Kiro: Kiro had the first try until 11/28 08:03 and was not opened in that time |
+| Task 5.1 `src/engine/ghost.ts` (`makeGhost`, `advanceGhost`, `ghostCells`) and its tests | Claude, not run in Kiro: pure helpers the renderer needs, written early so the page can show ghosts |
 
 Tasks run in Kiro will be added here with their execution ids as they happen.
 

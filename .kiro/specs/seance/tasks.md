@@ -109,7 +109,8 @@ Manual walk: when headless Chrome cannot start (free RAM under 600 MB, or the br
     - Owner: Claude. Needs: 4.3, 7.1.
     - Done when: `npx vitest run src/bots/advance.test.ts` passes with tests named: it equals `step({ ...state, rng }, { ...humanInputs, ...bot inputs })` for a fixed state; human inputs for a human rider are applied; a bot is never steered by `humanInputs`; the same inputs twice give equal results; for seeds 1 to 5, four bots driven only by `advanceWithBots` reach phase `intermission` within 720 steps and reach round 2 within 30 more steps. Checks C.
 - [ ] 8. Render
-  - [ ] 8.1 `render/ansi.ts` frame, status line, legend _Requirements: 4.3, 4.4, 6.3_
+  - [x] 8.1 `render/ansi.ts` frame, status line, legend _Requirements: 4.3, 4.4, 6.3_
+    - Written by Claude, not run in Kiro: the task is Claude's (see Owner below).
     - Files: `src/render/ansi.ts`, `src/render/ansi.test.ts`.
     - Owner: Claude (needs the exact frame of design.md; Kiro takes the property test 8.2). Needs: 5.1.
     - Done when: `npx vitest run src/render/ansi.test.ts` passes with tests named: the frame starts with `ESC[H`; it has 28 lines split on `\r\n` and no trailing `\r\n`; each line has 62 visible cells after removing `/\x1b\[[0-9;]*[A-Za-z]/g`; line 1 and line 26 are 62 `#`; for `newGame(1, <4 riders>)` each head is on line `y + 2` at column `x + 2`; a trail cell is `█`; a hand-made ghost shows 5 `░` cells with `ESC[2;38;5;`; precedence head, trail, ghost; the status line for `playing` is `Round 1  Alive 4/4`; for a dead viewer it ends with `You are a ghost`; for `intermission` it contains `Winner: you`, `Winner: red` or `Winner: nobody` as appropriate and `Next round in 3s` at `intermissionLeft` 30; the legend starts with `Steer: WASD / arrows / hjkl   You: `; every escape sequence matches `/\x1b\[(H|0m|(2;)?38;5;\d{1,3}m)/`; the same input gives the same output. Checks C.

@@ -36,6 +36,7 @@ npm run lint      # includes the module-boundary rules from .kiro/steering/tech.
 | Task 5.1 `src/engine/ghost.ts` (`makeGhost`, `advanceGhost`, `ghostCells`) and its tests | Claude, not run in Kiro: pure helpers the renderer needs, written early so the page can show ghosts |
 | Task 7.1 `src/bots/simple.ts` (`botInputs`: look-ahead of 8 cells, seeded tie-break) and its tests | Claude, not run in Kiro: the bots need the exact draw order of the design |
 | Task 7.2 `src/bots/advance.ts` (`advanceWithBots`) and its tests | Claude, not run in Kiro: two lines fixed by the design; both doors depend on them |
+| Task 8.1 `src/render/ansi.ts` (`render`: the 28-line frame, status line, legend) and its tests | Claude, not run in Kiro: the frame must match the design character for character |
 
 Tasks run in Kiro will be added here with their execution ids as they happen.
 

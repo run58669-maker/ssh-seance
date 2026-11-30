@@ -39,6 +39,7 @@ npm run lint      # includes the module-boundary rules from .kiro/steering/tech.
 | Task 8.1 `src/render/ansi.ts` (`render`: the 28-line frame, status line, legend) and its tests | Claude, not run in Kiro: the frame must match the design character for character |
 | Task 10.1 `src/web/ansiHtml.ts` (`xterm256`, `ansiToHtml`), `src/web/input.ts` (`keyToCommand`) and their tests | Claude, not run in Kiro: the HTML must match the design character for character |
 | Task 10.2 `src/web/main.ts`, `web/index.html`, the `build:web` script, DOM in `tsconfig.json` | Claude, not run in Kiro: the page was checked in headless Chrome from `file://` |
+| Task 10.3 browser walk script (kept outside the repository with the operating notes; written, not run yet) | Claude, not run in Kiro |
 
 Tasks run in Kiro will be added here with their execution ids as they happen.
 

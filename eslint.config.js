@@ -15,14 +15,13 @@ import tseslint from 'typescript-eslint'
 // | src/render  | engine                               | ssh, web, Node, DOM              |
 // | src/bots    | engine                               | render, ssh, web                 |
 // | src/ssh     | engine, render, bots, ssh2, Node     | web                              |
-// | src/web     | engine, render, bots, xterm          | ssh, Node                        |
+// | src/web     | engine, render, bots                 | ssh, Node                        |
 
 const ALL_MODULES = ['engine', 'render', 'bots', 'ssh', 'web']
 
 /** Packages that belong to exactly one module. */
 const OWNED_PACKAGES = {
   ssh2: 'ssh',
-  '@xterm/xterm': 'web',
 }
 
 /**

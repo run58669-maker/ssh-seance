@@ -41,6 +41,8 @@ npm run lint      # includes the module-boundary rules from .kiro/steering/tech.
 | Task 10.2 `src/web/main.ts`, `web/index.html`, the `build:web` script, DOM in `tsconfig.json` | Claude, not run in Kiro: the page was checked in headless Chrome from `file://` |
 | Task 10.3 browser walk script (kept outside the repository with the operating notes; written, not run yet) | Claude, not run in Kiro |
 | Task 10.4 first local walk of the page from `file://` in headless Chrome (6 steps OK, the ghost step skipped until task 5.2) | Claude, not run in Kiro |
+| Task 10.5 first deploy: deploy script (kept outside the repository), pull request #1 merged to `main`, `gh-pages` branch pushed, Pages on | Claude, not run in Kiro |
+| Task 5.2 ghosts in the game: `blockedCells` in `src/engine/cells.ts` and steps 6 and 7 in `src/engine/step.ts`, and their tests | Claude, not run in Kiro: Kiro had the first try until 12/1 11:03 and was not opened in that time |
 
 Tasks run in Kiro will be added here with their execution ids as they happen.
 

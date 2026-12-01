@@ -1,10 +1,11 @@
 // One tick of the game (design.md, "Engine", step.ts).
-// Built so far (tasks 4.1 to 4.3): turns, the next head, crashes, movement with the trail,
-// the tick count, the end of a round and the intermission. Ghosts come with task 5.2.
+// Turns, the next head, crashes, movement with the trail, ghosts, the tick count,
+// the end of a round and the intermission (tasks 4.1 to 4.3 and 5.2).
 
 import { ahead, blockedCells, cellKey, inArena, isReverse } from './cells'
 import { newRound } from './game'
-import { type Cell, type Dir, type GameState, type Inputs, type Rider } from './types'
+import { advanceGhost, makeGhost } from './ghost'
+import { type Cell, type Dir, type GameState, type Ghost, type Inputs, type Rider } from './types'
 
 /**
  * Advance the game by one tick. Pure: neither `state` nor `inputs` is changed, and no object
@@ -33,6 +34,7 @@ export function step(state: GameState, inputs: Inputs): GameState {
     claims.set(key, (claims.get(key) ?? 0) + 1)
   }
 
+  const newGhosts: Ghost[] = []
   const riders = state.riders.map((rider): Rider => {
     const move = moves.get(rider.id)
     if (!rider.alive || move === undefined) {
@@ -40,18 +42,23 @@ export function step(state: GameState, inputs: Inputs): GameState {
     }
     const { dir, next } = move
     const key = cellKey(next)
-    // Step 4: a wall, a trail, or the same next head as another rider (Req 1.4, 1.5).
+    // Step 4: a wall, a trail, a ghost, or the same next head as another rider (Req 1.4, 1.5).
     const crashed = !inArena(next) || blocked.has(key) || (claims.get(key) ?? 0) > 1
     if (crashed) {
       // Step 5, crash half: the head stays where it is.
-      return { ...rider, dir, alive: false }
+      // Step 6: the rider becomes a ghost and its trail is removed (Req 2.1, 2.4).
+      newGhosts.push(makeGhost(rider))
+      return { ...rider, dir, alive: false, trail: [] }
     }
     // Step 5, survivors: the head moves one cell and the trail gets that cell (Req 1.1).
     return { ...rider, dir, head: next, trail: [...rider.trail, { x: next.x, y: next.y }] }
   })
 
+  // Step 7: ghosts from earlier ticks advance; this tick's ghosts start at pos 0 (Req 2.2, 2.6).
+  const ghosts = [...state.ghosts.map(advanceGhost), ...newGhosts]
+
   // Step 8: the tick count, and the end of the round when at most one rider is left (Req 1.6).
-  const moved: GameState = { ...state, riders, tick: state.tick + 1 }
+  const moved: GameState = { ...state, riders, ghosts, tick: state.tick + 1 }
   const living = riders.filter((rider) => rider.alive)
   if (living.length > 1) {
     return moved
@@ -74,6 +81,7 @@ export const INTERMISSION_TICKS = 30
 function stepIntermission(state: GameState): GameState {
   const waited: GameState = {
     ...state,
+    ghosts: state.ghosts.map(advanceGhost),
     tick: state.tick + 1,
     intermissionLeft: state.intermissionLeft - 1,
   }

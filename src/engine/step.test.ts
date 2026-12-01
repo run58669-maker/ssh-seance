@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { newGame } from './game'
 import { step } from './step'
-import { type GameState, type Rider } from './types'
+import { type GameState, type Ghost, type Rider } from './types'
 
 function rider(id: string, x: number, y: number, dir: Rider['dir'], alive = true): Rider {
   return { id, color: 1, head: { x, y }, dir, alive, trail: [{ x, y }], isBot: false }
@@ -329,6 +329,117 @@ describe('step: round end and intermission (Req 1.6, 1.7)', () => {
     const copy: unknown = JSON.parse(JSON.stringify(ended))
     step(ended, { b: 'left' })
     expect(ended).toEqual(copy)
+  })
+})
+
+/** A ghost whose path is the given cells, oldest first, at the given index. */
+function ghostAt(cells: [number, number][], pos: number): Ghost {
+  return { riderId: 'gone', color: 2, path: cells.map(([x, y]) => ({ x, y })), pos }
+}
+
+/** Rider a one cell left of (11,10) and heading into it; b and c far away, so the round goes on. */
+function nearGhost(ghost: Ghost): GameState {
+  return {
+    ...withRiders([rider('a', 10, 10, 'right'), rider('b', 40, 12, 'up'), rider('c', 30, 20, 'left')]),
+    ghosts: [ghost],
+  }
+}
+
+describe('step: ghosts (Req 1.4, 2.1, 2.2, 2.3, 2.5, 2.6)', () => {
+  it('a crash adds one ghost and empties that rider\'s trail', () => {
+    const state = withRiders([rider('a', 59, 10, 'right'), rider('b', 40, 12, 'up'), rider('c', 30, 20, 'left')])
+    const next = step(state, {})
+    expect(byId(next, 'a').alive).toBe(false)
+    expect(byId(next, 'a').trail).toEqual([])
+    expect(next.ghosts).toHaveLength(1)
+    expect(next.ghosts[0]?.riderId).toBe('a')
+    expect(next.ghosts[0]?.color).toBe(1)
+  })
+
+  it('the new ghost has `pos` 0 and its path is the last 20 head cells (or all, when fewer)', () => {
+    const long: [number, number][] = []
+    for (let x = 35; x <= 59; x += 1) long.push([x, 10])
+    const far = [rider('b', 40, 12, 'up'), rider('c', 30, 20, 'left')]
+    const afterLong = step(withRiders([trailed('a', long, 'right'), ...far]), {})
+    expect(afterLong.ghosts[0]?.pos).toBe(0)
+    expect(afterLong.ghosts[0]?.path).toEqual(long.slice(-20).map(([x, y]) => ({ x, y })))
+
+    const short: [number, number][] = [[57, 10], [58, 10], [59, 10]]
+    const afterShort = step(withRiders([trailed('a', short, 'right'), ...far]), {})
+    expect(afterShort.ghosts[0]?.pos).toBe(0)
+    expect(afterShort.ghosts[0]?.path).toEqual(short.map(([x, y]) => ({ x, y })))
+  })
+
+  it('a rider moving into a ghost\'s current cell crashes', () => {
+    const next = step(nearGhost(ghostAt([[11, 8], [11, 9], [11, 10]], 2)), {})
+    expect(byId(next, 'a').alive).toBe(false)
+    expect(byId(next, 'a').head).toEqual({ x: 10, y: 10 })
+  })
+
+  it('a rider moving into a cell 3 behind a ghost\'s current cell on its path crashes', () => {
+    const path: [number, number][] = [[11, 10], [11, 11], [11, 12], [11, 13], [11, 14], [11, 15]]
+    const next = step(nearGhost(ghostAt(path, 3)), {})
+    expect(byId(next, 'a').alive).toBe(false)
+  })
+
+  it('a rider moving into the cell the ghost is about to enter (not yet a ghost cell) survives', () => {
+    const next = step(nearGhost(ghostAt([[11, 13], [11, 12], [11, 11], [11, 10]], 2)), {})
+    expect(byId(next, 'a').alive).toBe(true)
+    expect(byId(next, 'a').head).toEqual({ x: 11, y: 10 })
+  })
+
+  it('existing ghosts advance by 1 each tick and a ghost created this tick does not', () => {
+    const old = ghostAt([[5, 20], [6, 20], [7, 20], [8, 20]], 1)
+    const state: GameState = {
+      ...withRiders([
+        trailed('a', [[57, 10], [58, 10], [59, 10]], 'right'),
+        rider('b', 40, 12, 'up'),
+        rider('c', 30, 20, 'right'),
+      ]),
+      ghosts: [old],
+    }
+    const one = step(state, {})
+    expect(one.ghosts.map((g) => [g.riderId, g.pos])).toEqual([['gone', 2], ['a', 0]])
+    const two = step(one, {})
+    expect(two.ghosts.map((g) => [g.riderId, g.pos])).toEqual([['gone', 3], ['a', 1]])
+  })
+
+  it('ghosts advance during intermission', () => {
+    const state: GameState = {
+      ...playing(),
+      phase: 'intermission',
+      intermissionLeft: 10,
+      ghosts: [ghostAt([[5, 20], [6, 20], [7, 20], [8, 20]], 1)],
+    }
+    const next = step(state, { a: 'up' })
+    expect(next.ghosts[0]?.pos).toBe(2)
+    expect(next.intermissionLeft).toBe(9)
+  })
+
+  it('after the 30-tick intermission `ghosts` is empty', () => {
+    let state = step(withRiders([rider('a', 59, 10, 'right'), rider('b', 40, 12, 'up')]), {})
+    expect(state.phase).toBe('intermission')
+    expect(state.ghosts).toHaveLength(1)
+    for (let i = 0; i < 29; i += 1) state = step(state, {})
+    expect(state.ghosts).toHaveLength(1)
+    state = step(state, {})
+    expect(state.round).toBe(2)
+    expect(state.ghosts).toEqual([])
+  })
+
+  it('a ghost made from a 1-cell trail is valid', () => {
+    const state = withRiders([rider('a', 59, 10, 'right'), rider('b', 40, 12, 'up'), rider('c', 30, 20, 'left')])
+    const one = step(state, {})
+    expect(one.ghosts[0]).toEqual({ riderId: 'a', color: 1, path: [{ x: 59, y: 10 }], pos: 0 })
+    const two = step(one, {})
+    expect(two.ghosts[0]?.pos).toBe(0)
+  })
+
+  it('a crash into a ghost leaves the input state as it was', () => {
+    const state = nearGhost(ghostAt([[11, 8], [11, 9], [11, 10]], 2))
+    const copy: unknown = JSON.parse(JSON.stringify(state))
+    step(state, {})
+    expect(state).toEqual(copy)
   })
 })
 

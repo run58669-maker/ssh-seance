@@ -337,7 +337,8 @@ describe('render', () => {
     let seen = 0
     for (const frame of frames) {
       for (let i = frame.indexOf(ESC); i !== -1; i = frame.indexOf(ESC, i + 1)) {
-        expect(ALLOWED_ESCAPE.test(frame.slice(i, i + 12))).toBe(true)
+        // The longest allowed sequence is ESC[2;38;5;NNNm: 13 characters.
+        expect(ALLOWED_ESCAPE.test(frame.slice(i, i + 13))).toBe(true)
         seen += 1
       }
       // Every colour that is switched on is switched off again.

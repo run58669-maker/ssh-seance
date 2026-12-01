@@ -154,11 +154,11 @@ Manual walk: when headless Chrome cannot start (free RAM under 600 MB, or the br
     - Files: `<ops>/seance_deploy.sh`. No repo files; the `gh-pages` branch gets `index.html`, `app.js` and an empty `.nojekyll`.
     - Owner: Claude. Needs: 10.4.
     - Done when: `gh auth status` shows the account that owns `run58669-maker/ssh-seance`, else stop. `seance_deploy.sh` (Git Bash, `set -e`, run from the repository) does in order: `npm run build:web`; `git push -u origin b/play`; `git fetch origin main`; when `git log --oneline origin/main..b/play` prints anything, `gh pr create --base main --head b/play --title "SSH Séance: web door" --body "<output of git log --format='- %s' origin/main..b/play>"` and `gh pr merge --merge`, then `git fetch origin main`; it empties `.data/gh-pages` (gitignored), copies `web/index.html` and `web/app.js` into it, creates `.nojekyll`, runs `git init -b gh-pages` there, commits `Publish <git rev-parse --short origin/main>`, and pushes with `git push -f https://github.com/run58669-maker/ssh-seance.git gh-pages` (force only on `gh-pages`); it never checks out or commits on a local `main`. `bash seance_deploy.sh` exits 0. Once: `gh api -X POST repos/run58669-maker/ssh-seance/pages -f "source[branch]=gh-pages" -f "source[path]=/"` (a 409 means Pages is already on). `gh api repos/run58669-maker/ssh-seance/pages --jq .source.branch` prints `gh-pages`. The public URL is not checked here (the first Pages build takes minutes); that is 10.6.
-  - [ ] 10.6 public URL check and walk
+  - [x] 10.6 public URL check and walk
     - Files: `<ops>/shots_seance/`.
     - Owner: Claude. Needs: 10.5.
     - Done when: polling every 30 s for at most 8 minutes, `curl -s -o /dev/null -w "%{http_code}" https://run58669-maker.github.io/ssh-seance/` prints 200 and `curl -s https://run58669-maker.github.io/ssh-seance/app.js | wc -c` equals `wc -c < web/app.js`. If that does not happen within 8 minutes, the wake logs the last code and byte count and the next wake repeats this task. Then `node seance_walk.cjs https://run58669-maker.github.io/ssh-seance/ <shots dir>` prints no `FAIL` (the ghost step may print `SKIP` before 5.2).
-  - [ ] 10.7 redeploy with ghosts and walk again
+  - [x] 10.7 redeploy with ghosts and walk again
     - Files: no repo files (`gh-pages` branch only, and a PR if `b/play` has new commits).
     - Owner: Claude. Needs: 5.2, 10.6.
     - Done when: `bash seance_deploy.sh` exits 0; the poll of 10.6 shows that the byte count of the public `app.js` equals `wc -c < web/app.js`; `node seance_walk.cjs https://run58669-maker.github.io/ssh-seance/ <shots dir>` prints all `OK` with no `SKIP`, including the ghost step. Write down the byte count of `web/app.js` in the run log (11.1 checks against it).

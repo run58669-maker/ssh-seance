@@ -87,7 +87,8 @@ Manual walk: when headless Chrome cannot start (free RAM under 600 MB, or the br
     - Files: `src/engine/ghost.ts`, `src/engine/ghost.test.ts`.
     - Owner: Claude (pure helpers the renderer needs; written early so the page can show ghosts). Needs: nothing.
     - Done when: `npx vitest run src/engine/ghost.test.ts` passes with tests named: a 25-cell trail gives a path of the last 20 cells, oldest first; a 3-cell trail gives all 3; `pos` starts at 0; advance wraps from the last index to 0; `ghostCells` at pos 0 is only the first cell; at pos 2 it is cells 0 to 2; at pos 6 it is cells 2 to 6; at pos 19 on a 20-cell path it is cells 15 to 19; a 1-cell path gives that one cell; the inputs are not mutated. Checks C.
-  - [ ] 5.2 crash becomes ghost; ghosts block riders; ghosts advance; cleared on new round _Requirements: 1.4, 2.1, 2.2, 2.3, 2.5, 2.6_
+  - [x] 5.2 crash becomes ghost; ghosts block riders; ghosts advance; cleared on new round _Requirements: 1.4, 2.1, 2.2, 2.3, 2.5, 2.6_
+    - Written by Claude, not run in Kiro: the task is Claude's (see Owner below).
     - Files: `src/engine/cells.ts`, `src/engine/step.ts`, `src/engine/step.test.ts`.
     - Owner: Kiro, else Claude from 12/1 11:03. Needs: 4.3, 5.1.
     - Scope: `blockedCells` also holds `ghostCells` of every ghost at its current `pos`; `step` steps 6 and 7, and ghosts advance in the intermission phase.

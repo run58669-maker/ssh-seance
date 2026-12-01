@@ -40,6 +40,7 @@ npm run lint      # includes the module-boundary rules from .kiro/steering/tech.
 | Task 10.1 `src/web/ansiHtml.ts` (`xterm256`, `ansiToHtml`), `src/web/input.ts` (`keyToCommand`) and their tests | Claude, not run in Kiro: the HTML must match the design character for character |
 | Task 10.2 `src/web/main.ts`, `web/index.html`, the `build:web` script, DOM in `tsconfig.json` | Claude, not run in Kiro: the page was checked in headless Chrome from `file://` |
 | Task 10.3 browser walk script (kept outside the repository with the operating notes; written, not run yet) | Claude, not run in Kiro |
+| Task 10.4 first local walk of the page from `file://` in headless Chrome (6 steps OK, the ghost step skipped until task 5.2) | Claude, not run in Kiro |
 
 Tasks run in Kiro will be added here with their execution ids as they happen.
 

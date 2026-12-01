@@ -143,7 +143,8 @@ Manual walk: when headless Chrome cannot start (free RAM under 600 MB, or the br
     - Files: `<ops>/seance_walk.cjs`.
     - Owner: Claude. Needs: 10.2.
     - Done when: the script follows the structure of `judge_walk_20261126.cjs`: it loads `@playwright/test` by absolute path from `<A>/node_modules`, launches headless with `channel: 'chrome'`, takes the page URL from the first argument (`-` or no argument means the `file://` URL of `web/index.html`) and the screenshot directory from the second, records every request and every console error. It prints one `OK`, `FAIL` or `SKIP` line for each step: open (`#screen` has 28 lines, `#hint` contains `Press`, `#about` contains `keyboard`); press `d`, and the frame text changes within 500 ms; with no more keys, within 40 s the status line matches `/ghost|over/`; at least one span in `#screen` has `opacity` in its style (a ghost; before task 5.2 is ticked this step prints `SKIP`); press `r`, and the status line contains `Round 2`; the only requests are the page and `app.js` (and nothing from another origin); zero console errors. It saves at least 5 screenshots. `node --check seance_walk.cjs` exits 0. The script is not run in this task.
-  - [ ] 10.4 first local walk
+  - [x] 10.4 first local walk
+    - Written by Claude, not run in Kiro: the task is Claude's (see Owner below).
     - Files: `<ops>/shots_seance/`.
     - Owner: Claude. Needs: 10.3. If free RAM is under 600 MB the wake logs it and the next wake retries; after two such logs the main session does a manual walk (see "Manual walk" above).
     - Done when: `npm run build:web` exits 0, then `node seance_walk.cjs - <shots dir>` prints all `OK` (or `SKIP` for the ghost step before 5.2), the printed lines go into the run log, and the shots directory has at least 5 new screenshots.

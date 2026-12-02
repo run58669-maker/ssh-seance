@@ -45,6 +45,7 @@ npm run lint      # includes the module-boundary rules from .kiro/steering/tech.
 | Task 5.2 ghosts in the game: `blockedCells` in `src/engine/cells.ts` and steps 6 and 7 in `src/engine/step.ts`, and their tests | Claude, not run in Kiro: Kiro had the first try until 12/1 11:03 and was not opened in that time |
 | Task 10.6 public URL check and walk (a 404 on the browser's own icon request fixed with an empty icon link in `web/index.html`) | Claude, not run in Kiro |
 | Task 10.7 redeploy with ghosts: pull request #2 merged, public `app.js` 15551 bytes, public walk 7 steps OK with no step skipped | Claude, not run in Kiro |
+| Task 9.1 SSH key parser `src/ssh/keys.ts` (`parseKeys`: letters, arrow sequences, q and Ctrl+C) and its table test | Claude, not run in Kiro: Kiro had the first try until 12/2 11:03 and was not opened in that time |
 
 Tasks run in Kiro will be added here with their execution ids as they happen.
 

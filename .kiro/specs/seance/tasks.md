@@ -120,7 +120,8 @@ Manual walk: when headless Chrome cannot start (free RAM under 600 MB, or the br
     - Owner: Kiro only (cut if Kiro cannot run before 12/3 15:03). Needs: 8.1, 5.2.
     - Done when: `npx vitest run src/render` passes. For states reached from arbitrary seeds and input logs through `step`, in both phases and with a dead viewer and with no viewer: 28 lines, each 62 visible cells, starting with `ESC[H`. Only that file is added. New `tasks.meta.json` key. Checks C.
 - [ ] 9. Keys and seats (SSH door, pure)
-  - [ ] 9.1 `ssh/keys.ts` wasd, hjkl, arrows, q and Ctrl+C; several keys give several entries _Requirements: 3.1, 3.2, 3.3, 3.4_
+  - [x] 9.1 `ssh/keys.ts` wasd, hjkl, arrows, q and Ctrl+C; several keys give several entries _Requirements: 3.1, 3.2, 3.3, 3.4_
+    - Written by Claude, not run in Kiro: Kiro had the first try until 12/2 11:03 and was not opened in that time.
     - Files: `src/ssh/keys.ts`, `src/ssh/keys.test.ts`.
     - Owner: Kiro, else Claude from 12/2 11:03. Needs: nothing. Cut with the rest of the SSH door if 11.2 is not ticked after the 12/3 11:03 wake.
     - Done when: `npx vitest run src/ssh/keys.test.ts` passes with a table test: w, a, s, d and W, A, S, D; h, j, k, l and H, J, K, L; the bytes `1b 5b 41`, `42`, `43`, `44` give up, down, right, left; `q` and `03` give `'quit'`; a lone `1b` gives `[]`; `1b` followed by `x` gives `[]`; `dw` gives right then up; unknown bytes give `[]`; the module imports nothing from Node. Checks C.

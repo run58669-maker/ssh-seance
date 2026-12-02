@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "name": "Engine tests on save",
+  "description": "Runs the engine, bots and render tests each time a TypeScript file in one of those three folders is saved.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "src/engine/**/*.ts",
+      "src/bots/**/*.ts",
+      "src/render/**/*.ts"
+    ]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "npx vitest run src/engine src/bots src/render"
+  }
+}

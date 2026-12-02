@@ -97,3 +97,33 @@ describe('spawnRiders', () => {
     expect(byId['b']!.isBot).toBe(true)
   })
 })
+
+describe('spawnRiders rider count (requirement 1.8)', () => {
+  const FIFTH: RiderSpec = { id: 'e', color: 5, isBot: true }
+
+  it('spawnRiders with 5 specs throws RangeError', () => {
+    const call = (): unknown => spawnRiders([...FOUR_SPECS, FIFTH], 0)
+    expect(call).toThrow(RangeError)
+    expect(call).toThrow('spawnRiders: 1 to 4 riders, got 5')
+  })
+
+  it('spawnRiders with 0 specs throws RangeError', () => {
+    const call = (): unknown => spawnRiders([], 0)
+    expect(call).toThrow(RangeError)
+    expect(call).toThrow('spawnRiders: 1 to 4 riders, got 0')
+  })
+
+  it('spawnRiders with 4 specs behaves as before', () => {
+    const { riders } = spawnRiders(FOUR_SPECS, 3)
+    expect(riders.map((r) => r.id)).toEqual(['a', 'b', 'c', 'd'])
+    expect(new Set(riders.map((r) => cellKey(r.head))).size).toBe(4)
+    for (const r of riders) expect(CORNER_CELLS.has(cellKey(r.head))).toBe(true)
+  })
+
+  it('spawnRiders with 2 specs behaves as before', () => {
+    const { riders } = spawnRiders(FOUR_SPECS.slice(0, 2), 3)
+    expect(riders.map((r) => r.id)).toEqual(['a', 'b'])
+    expect(new Set(riders.map((r) => cellKey(r.head))).size).toBe(2)
+    for (const r of riders) expect(CORNER_CELLS.has(cellKey(r.head))).toBe(true)
+  })
+})

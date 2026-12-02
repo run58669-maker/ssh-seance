@@ -43,6 +43,12 @@ npm run lint      # includes the module-boundary rules from .kiro/steering/tech.
 | Task 10.4 first local walk of the page from `file://` in headless Chrome (6 steps OK, the ghost step skipped until task 5.2) | Claude, not run in Kiro |
 | Task 10.5 first deploy: deploy script (kept outside the repository), pull request #1 merged to `main`, `gh-pages` branch pushed, Pages on | Claude, not run in Kiro |
 | Task 5.2 ghosts in the game: `blockedCells` in `src/engine/cells.ts` and steps 6 and 7 in `src/engine/step.ts`, and their tests | Claude, not run in Kiro: Kiro had the first try until 12/1 11:03 and was not opened in that time |
+| Task 10.6 public URL check and walk (a 404 on the browser's own icon request fixed with an empty icon link in `web/index.html`) | Claude, not run in Kiro |
+| Task 10.7 redeploy with ghosts: pull request #2 merged, public `app.js` 15551 bytes, public walk 7 steps OK with no step skipped | Claude, not run in Kiro |
+| Task 9.1 SSH key parser `src/ssh/keys.ts` (`parseKeys`: letters, arrow sequences, q and Ctrl+C) and its table test | Claude, not run in Kiro: Kiro had the first try until 12/2 11:03 and was not opened in that time |
+| Task 9.2 SSH seats `src/ssh/seat.ts` (`seatSpecs` and `seatRiders`: humans first, bots fill the four slots) and its tests | Claude, not run in Kiro |
+| Task 3.3 `spawnRiders` throws RangeError for 0 or more than 4 specs (`src/engine/spawn.ts`) and its tests | Claude, not run in Kiro: Kiro had the first try until 12/2 15:03 and was not opened in that time |
+| Hook `.kiro/hooks/engine-tests.kiro.hook` | Claude, not run in Kiro |
 
 Tasks run in Kiro will be added here with their execution ids as they happen.
 

@@ -42,19 +42,21 @@ Manual walk: when headless Chrome cannot start (free RAM under 600 MB, or the br
     - Owner: Claude (main session), on 11/26 night, before the 11/27 08:03 wake. If the scripts are not ready, wakes treat the Kiro gate as NO. If `b/play` does not exist, every wake stops before it starts a task.
     - Steps on the main session, in this order: (a) on `spec/shrink`, `git add .kiro README.md` and commit as `Spec v2: shrink to the web door (Claude)`, then `git switch -c b/play spec/shrink`; (b) write the scripts below; (c) run `gate.ps1` and write its line into the run log; if `FREE_MB` is under 2048, close only processes this session started itself, as the operating notes allow, then run `gate.ps1` again and write that line too; (d) if the gate says GO, open Kiro, write the credit balance shown in the status bar into the run log, and run task 3.3 in Kiro as in the operating notes; (e) tick 1.2 and commit on `b/play` as `Task 1.2: wake kit (Claude)`.
     - Done when: `powershell -NoProfile -File gate.ps1` prints exactly one line `FREE_MB=<n> IDLE_S=<n> FG=<window title> VERDICT=GO|NO`, with GO only when FREE_MB >= 2048 and IDLE_S >= 300 and the foreground window is not a game or video player. `python -m py_compile kwait.py kallow.py kctl.py` exits 0. The scripts find the Kiro window by its title and take the task id as an argument (no fixed window handle). `kallow.py` allows only `vitest run`, `tsc --noEmit` and `eslint` commands and denies everything else, including any write command. `RUN.md` lists the steps of "Running a task in Kiro" and of the operating notes in order. In the repository: `git rev-parse --verify b/play` exits 0, `git branch --show-current` prints `b/play`, and `git status --short` prints nothing. The run log has at least one `FREE_MB=` line dated 11/26.
-  - [ ] 1.3 Kiro agent hook: engine, bots and render tests on save
+  - [x] 1.3 Kiro agent hook: engine, bots and render tests on save
+    - Written by Claude 12/2, not run in Kiro. Done before 1.2: the hook file uses nothing from the wake kit. Whether it fires inside Kiro is not known; the run log gets a line only when a Kiro run shows it.
     - Files: `.kiro/hooks/engine-tests.kiro.hook`.
     - Owner: Claude (main session, 11/26 night, after 1.2). Needs: 1.2.
     - Done when: the file has the shape of `<A>/.kiro/hooks/pre-commit-tests.kiro.hook`: `"enabled": true`, `"name": "Engine tests on save"`, `"version": "1"`, a one-sentence `description`, `"when": { "type": "fileEdited", "patterns": ["src/engine/**/*.ts", "src/bots/**/*.ts", "src/render/**/*.ts"] }`, `"then": { "type": "runCommand", "command": "npx vitest run src/engine src/bots src/render" }` (a command, not `askAgent`, so the hook spends no credits). `node -e "JSON.parse(require('fs').readFileSync('.kiro/hooks/engine-tests.kiro.hook','utf8'))"` exits 0. README "Who built what" has the row `Hook .kiro/hooks/engine-tests.kiro.hook | Claude, not run in Kiro`; whether it fired inside Kiro is written into the run log only when a Kiro run shows it. `git status --short` lists only the hook, `tasks.md` and `README.md`. Committed on `b/play` as `Task 1.3: Kiro test hook (Claude)`.
 - [x] 2. Engine types and rng
   - [x] 2.1 `types.ts` as in design _(written by Claude, not run in Kiro)_
   - [x] 2.2 `rng.ts` mulberry32, pure; unit test fixed sequence _Requirements: 6.1_ _(written by Claude, not run in Kiro)_
-- [ ] 3. Spawning and rounds
+- [x] 3. Spawning and rounds
   - [x] 3.1 `spawn.ts` four corners, seeded shuffle _Requirements: 6.1_
     - Kiro, execution 3fe4e2d3 (`tasks.meta.json`), reviewed by Claude, committed unchanged.
   - [x] 3.2 `newGame(seed, riders)` and `newRound(state)` _Requirements: 1.6, 2.5_
     - Kiro, execution b14e4262 (`tasks.meta.json`), reviewed by Claude, committed unchanged.
-  - [ ] 3.3 `spawnRiders` throws RangeError for 0 or more than 4 specs _Requirements: 1.8_
+  - [x] 3.3 `spawnRiders` throws RangeError for 0 or more than 4 specs _Requirements: 1.8_
+    - Written by Claude, not run in Kiro: Kiro had the first try until 12/2 15:03 and was not opened in that time.
     - Files: `src/engine/spawn.ts`, `src/engine/spawn.test.ts`, `src/engine/game.test.ts`.
     - Owner: Kiro, else Claude from 12/2 15:03. Needs: nothing.
     - Done when: `grep -n "slice(0, 4)" src/engine/spawn.ts` prints nothing. The doc comment above `spawnRiders` no longer says excess specs are ignored. `npx vitest run src/engine/spawn.test.ts src/engine/game.test.ts` passes with new tests: `spawnRiders` with 5 specs throws RangeError, with 0 specs throws RangeError (message `spawnRiders: 1 to 4 riders, got N`), with 4 and with 2 specs behaves as before; `newGame(1, <5 riders>)` throws RangeError; `newRound` of a state with 5 riders throws RangeError. Checks C.
@@ -120,11 +122,13 @@ Manual walk: when headless Chrome cannot start (free RAM under 600 MB, or the br
     - Owner: Kiro only (cut if Kiro cannot run before 12/3 15:03). Needs: 8.1, 5.2.
     - Done when: `npx vitest run src/render` passes. For states reached from arbitrary seeds and input logs through `step`, in both phases and with a dead viewer and with no viewer: 28 lines, each 62 visible cells, starting with `ESC[H`. Only that file is added. New `tasks.meta.json` key. Checks C.
 - [ ] 9. Keys and seats (SSH door, pure)
-  - [ ] 9.1 `ssh/keys.ts` wasd, hjkl, arrows, q and Ctrl+C; several keys give several entries _Requirements: 3.1, 3.2, 3.3, 3.4_
+  - [x] 9.1 `ssh/keys.ts` wasd, hjkl, arrows, q and Ctrl+C; several keys give several entries _Requirements: 3.1, 3.2, 3.3, 3.4_
+    - Written by Claude, not run in Kiro: Kiro had the first try until 12/2 11:03 and was not opened in that time.
     - Files: `src/ssh/keys.ts`, `src/ssh/keys.test.ts`.
     - Owner: Kiro, else Claude from 12/2 11:03. Needs: nothing. Cut with the rest of the SSH door if 11.2 is not ticked after the 12/3 11:03 wake.
     - Done when: `npx vitest run src/ssh/keys.test.ts` passes with a table test: w, a, s, d and W, A, S, D; h, j, k, l and H, J, K, L; the bytes `1b 5b 41`, `42`, `43`, `44` give up, down, right, left; `q` and `03` give `'quit'`; a lone `1b` gives `[]`; `1b` followed by `x` gives `[]`; `dw` gives right then up; unknown bytes give `[]`; the module imports nothing from Node. Checks C.
-  - [ ] 9.2 `ssh/seat.ts` `seatSpecs` and `seatRiders`: humans first, bots fill the four slots _Requirements: 5.3, 5.5_
+  - [x] 9.2 `ssh/seat.ts` `seatSpecs` and `seatRiders`: humans first, bots fill the four slots _Requirements: 5.3, 5.5_
+    - Written by Claude, not run in Kiro: the task is Claude's (see Owner below).
     - Files: `src/ssh/seat.ts`, `src/ssh/seat.test.ts`.
     - Owner: Claude. Needs: nothing. Cut with the rest of the SSH door.
     - Done when: `npx vitest run src/ssh/seat.test.ts` passes with tests named: `seatSpecs([])` is `b1` to `b4` with colours 51, 196, 220, 201, all bots; `seatSpecs(['p2'])` is `p2` (colour 196, not a bot), then `b1` (51), `b2` (220), `b3` (201); `seatSpecs(['p1', 'p2', 'p3', 'p4'])` has no bots; `seatSpecs` with 5 ids throws RangeError with the message `seatRiders: at most 4 humans, got 5`; `seatRiders(state, ids)` keeps `round`, `tick`, `phase`, `ghosts` and `winner` of `state`; its riders and rng equal `spawnRiders(seatSpecs(ids), state.rng)`; the same input gives the same output; the input state is not mutated; `grep -n "node:" src/ssh/seat.ts` prints nothing. Checks C.
@@ -154,11 +158,11 @@ Manual walk: when headless Chrome cannot start (free RAM under 600 MB, or the br
     - Files: `<ops>/seance_deploy.sh`. No repo files; the `gh-pages` branch gets `index.html`, `app.js` and an empty `.nojekyll`.
     - Owner: Claude. Needs: 10.4.
     - Done when: `gh auth status` shows the account that owns `run58669-maker/ssh-seance`, else stop. `seance_deploy.sh` (Git Bash, `set -e`, run from the repository) does in order: `npm run build:web`; `git push -u origin b/play`; `git fetch origin main`; when `git log --oneline origin/main..b/play` prints anything, `gh pr create --base main --head b/play --title "SSH Séance: web door" --body "<output of git log --format='- %s' origin/main..b/play>"` and `gh pr merge --merge`, then `git fetch origin main`; it empties `.data/gh-pages` (gitignored), copies `web/index.html` and `web/app.js` into it, creates `.nojekyll`, runs `git init -b gh-pages` there, commits `Publish <git rev-parse --short origin/main>`, and pushes with `git push -f https://github.com/run58669-maker/ssh-seance.git gh-pages` (force only on `gh-pages`); it never checks out or commits on a local `main`. `bash seance_deploy.sh` exits 0. Once: `gh api -X POST repos/run58669-maker/ssh-seance/pages -f "source[branch]=gh-pages" -f "source[path]=/"` (a 409 means Pages is already on). `gh api repos/run58669-maker/ssh-seance/pages --jq .source.branch` prints `gh-pages`. The public URL is not checked here (the first Pages build takes minutes); that is 10.6.
-  - [ ] 10.6 public URL check and walk
+  - [x] 10.6 public URL check and walk
     - Files: `<ops>/shots_seance/`.
     - Owner: Claude. Needs: 10.5.
     - Done when: polling every 30 s for at most 8 minutes, `curl -s -o /dev/null -w "%{http_code}" https://run58669-maker.github.io/ssh-seance/` prints 200 and `curl -s https://run58669-maker.github.io/ssh-seance/app.js | wc -c` equals `wc -c < web/app.js`. If that does not happen within 8 minutes, the wake logs the last code and byte count and the next wake repeats this task. Then `node seance_walk.cjs https://run58669-maker.github.io/ssh-seance/ <shots dir>` prints no `FAIL` (the ghost step may print `SKIP` before 5.2).
-  - [ ] 10.7 redeploy with ghosts and walk again
+  - [x] 10.7 redeploy with ghosts and walk again
     - Files: no repo files (`gh-pages` branch only, and a PR if `b/play` has new commits).
     - Owner: Claude. Needs: 5.2, 10.6.
     - Done when: `bash seance_deploy.sh` exits 0; the poll of 10.6 shows that the byte count of the public `app.js` equals `wc -c < web/app.js`; `node seance_walk.cjs https://run58669-maker.github.io/ssh-seance/ <shots dir>` prints all `OK` with no `SKIP`, including the ghost step. Write down the byte count of `web/app.js` in the run log (11.1 checks against it).

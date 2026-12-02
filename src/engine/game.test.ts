@@ -188,3 +188,24 @@ describe('newRound', () => {
     expect(after.rng).not.toBe(before.rng)
   })
 })
+
+// ─── rider count (requirement 1.8) ──────────────────────────────────────────
+
+describe('rider count', () => {
+  const FIVE_RIDERS = [...FOUR_RIDERS, { id: 'e', color: 5, isBot: true }]
+
+  it('newGame(1, <5 riders>) throws RangeError', () => {
+    const call = (): unknown => newGame(1, FIVE_RIDERS)
+    expect(call).toThrow(RangeError)
+    expect(call).toThrow('spawnRiders: 1 to 4 riders, got 5')
+  })
+
+  it('newRound of a state with 5 riders throws RangeError', () => {
+    const state = newGame(1, FOUR_RIDERS)
+    const extra: Rider = { ...state.riders[0]!, id: 'e', color: 5 }
+    const five = { ...state, riders: [...state.riders, extra] }
+    const call = (): unknown => newRound(five)
+    expect(call).toThrow(RangeError)
+    expect(call).toThrow('spawnRiders: 1 to 4 riders, got 5')
+  })
+})

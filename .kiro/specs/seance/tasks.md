@@ -125,7 +125,8 @@ Manual walk: when headless Chrome cannot start (free RAM under 600 MB, or the br
     - Files: `src/ssh/keys.ts`, `src/ssh/keys.test.ts`.
     - Owner: Kiro, else Claude from 12/2 11:03. Needs: nothing. Cut with the rest of the SSH door if 11.2 is not ticked after the 12/3 11:03 wake.
     - Done when: `npx vitest run src/ssh/keys.test.ts` passes with a table test: w, a, s, d and W, A, S, D; h, j, k, l and H, J, K, L; the bytes `1b 5b 41`, `42`, `43`, `44` give up, down, right, left; `q` and `03` give `'quit'`; a lone `1b` gives `[]`; `1b` followed by `x` gives `[]`; `dw` gives right then up; unknown bytes give `[]`; the module imports nothing from Node. Checks C.
-  - [ ] 9.2 `ssh/seat.ts` `seatSpecs` and `seatRiders`: humans first, bots fill the four slots _Requirements: 5.3, 5.5_
+  - [x] 9.2 `ssh/seat.ts` `seatSpecs` and `seatRiders`: humans first, bots fill the four slots _Requirements: 5.3, 5.5_
+    - Written by Claude, not run in Kiro: the task is Claude's (see Owner below).
     - Files: `src/ssh/seat.ts`, `src/ssh/seat.test.ts`.
     - Owner: Claude. Needs: nothing. Cut with the rest of the SSH door.
     - Done when: `npx vitest run src/ssh/seat.test.ts` passes with tests named: `seatSpecs([])` is `b1` to `b4` with colours 51, 196, 220, 201, all bots; `seatSpecs(['p2'])` is `p2` (colour 196, not a bot), then `b1` (51), `b2` (220), `b3` (201); `seatSpecs(['p1', 'p2', 'p3', 'p4'])` has no bots; `seatSpecs` with 5 ids throws RangeError with the message `seatRiders: at most 4 humans, got 5`; `seatRiders(state, ids)` keeps `round`, `tick`, `phase`, `ghosts` and `winner` of `state`; its riders and rng equal `spawnRiders(seatSpecs(ids), state.rng)`; the same input gives the same output; the input state is not mutated; `grep -n "node:" src/ssh/seat.ts` prints nothing. Checks C.

@@ -47,6 +47,7 @@ npm run lint      # includes the module-boundary rules from .kiro/steering/tech.
 | Task 10.7 redeploy with ghosts: pull request #2 merged, public `app.js` 15551 bytes, public walk 7 steps OK with no step skipped | Claude, not run in Kiro |
 | Task 9.1 SSH key parser `src/ssh/keys.ts` (`parseKeys`: letters, arrow sequences, q and Ctrl+C) and its table test | Claude, not run in Kiro: Kiro had the first try until 12/2 11:03 and was not opened in that time |
 | Task 9.2 SSH seats `src/ssh/seat.ts` (`seatSpecs` and `seatRiders`: humans first, bots fill the four slots) and its tests | Claude, not run in Kiro |
+| Task 3.3 `spawnRiders` throws RangeError for 0 or more than 4 specs (`src/engine/spawn.ts`) and its tests | Claude, not run in Kiro: Kiro had the first try until 12/2 15:03 and was not opened in that time |
 
 Tasks run in Kiro will be added here with their execution ids as they happen.
 

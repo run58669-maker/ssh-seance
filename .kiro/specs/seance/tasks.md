@@ -49,12 +49,13 @@ Manual walk: when headless Chrome cannot start (free RAM under 600 MB, or the br
 - [x] 2. Engine types and rng
   - [x] 2.1 `types.ts` as in design _(written by Claude, not run in Kiro)_
   - [x] 2.2 `rng.ts` mulberry32, pure; unit test fixed sequence _Requirements: 6.1_ _(written by Claude, not run in Kiro)_
-- [ ] 3. Spawning and rounds
+- [x] 3. Spawning and rounds
   - [x] 3.1 `spawn.ts` four corners, seeded shuffle _Requirements: 6.1_
     - Kiro, execution 3fe4e2d3 (`tasks.meta.json`), reviewed by Claude, committed unchanged.
   - [x] 3.2 `newGame(seed, riders)` and `newRound(state)` _Requirements: 1.6, 2.5_
     - Kiro, execution b14e4262 (`tasks.meta.json`), reviewed by Claude, committed unchanged.
-  - [ ] 3.3 `spawnRiders` throws RangeError for 0 or more than 4 specs _Requirements: 1.8_
+  - [x] 3.3 `spawnRiders` throws RangeError for 0 or more than 4 specs _Requirements: 1.8_
+    - Written by Claude, not run in Kiro: Kiro had the first try until 12/2 15:03 and was not opened in that time.
     - Files: `src/engine/spawn.ts`, `src/engine/spawn.test.ts`, `src/engine/game.test.ts`.
     - Owner: Kiro, else Claude from 12/2 15:03. Needs: nothing.
     - Done when: `grep -n "slice(0, 4)" src/engine/spawn.ts` prints nothing. The doc comment above `spawnRiders` no longer says excess specs are ignored. `npx vitest run src/engine/spawn.test.ts src/engine/game.test.ts` passes with new tests: `spawnRiders` with 5 specs throws RangeError, with 0 specs throws RangeError (message `spawnRiders: 1 to 4 riders, got N`), with 4 and with 2 specs behaves as before; `newGame(1, <5 riders>)` throws RangeError; `newRound` of a state with 5 riders throws RangeError. Checks C.

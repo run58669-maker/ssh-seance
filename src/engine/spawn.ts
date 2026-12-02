@@ -46,18 +46,23 @@ function seededShuffle<T>(arr: T[], rngState: number): number {
  * Assign shuffled corner spawn points to `specs` and return fully-initialised
  * `Rider` objects together with the updated rng state.
  *
- * @param specs  1–4 rider descriptions; excess specs beyond 4 are ignored.
+ * @param specs  1 to 4 rider descriptions. Any other count throws
+ *   `RangeError('spawnRiders: 1 to 4 riders, got N')` (requirement 1.8).
  * @param rngState  current mulberry32 state from `GameState.rng`
  */
 export function spawnRiders(
   specs: RiderSpec[],
   rngState: number,
 ): { riders: Rider[]; rng: number } {
+  if (specs.length < 1 || specs.length > SPAWN_POINTS.length) {
+    throw new RangeError(`spawnRiders: 1 to 4 riders, got ${specs.length}`)
+  }
+
   // Mutable copy of spawn slots so we can shuffle it.
   const slots = SPAWN_POINTS.map((p) => ({ ...p }))
   const rng = seededShuffle(slots, rngState)
 
-  const riders: Rider[] = specs.slice(0, 4).map((spec, i) => {
+  const riders: Rider[] = specs.map((spec, i) => {
     const { cell, dir } = slots[i]!
     const head: Cell = { ...cell }
     return {

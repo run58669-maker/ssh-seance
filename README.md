@@ -4,6 +4,8 @@ A resurrection of [SSHTron](https://github.com/zachlatta/sshtron) (2016, Go, MIT
 
 **Play it: https://run58669-maker.github.io/ssh-seance/** (a keyboard is needed; nothing to install)
 
+Demo video (95 seconds): https://www.youtube.com/watch?v=h7T8STms7Wk
+
 What is brought back is the idea: a game that lives entirely inside a 28-line terminal frame. Here that frame runs in a browser tab.
 
 ## How to play
@@ -60,6 +62,7 @@ npm run lint      # includes the module-boundary rules from .kiro/steering/tech.
 | Task 3.3 `spawnRiders` throws RangeError for 0 or more than 4 specs (`src/engine/spawn.ts`) and its tests | Claude, not run in Kiro: Kiro had the first try until 12/2 15:03 and was not opened in that time |
 | Task 1.3 hook `.kiro/hooks/engine-tests.kiro.hook` | Claude, not run in Kiro |
 | Task 12.1 this README (how to play, what was cut, "How Kiro was used") | Claude, not run in Kiro |
+| Task 12.2 demo video and Devpost entry | Claude, not run in Kiro |
 
 Kiro executed two tasks, 3.1 and 3.2, both on 2026-11-22. No other task was run in Kiro.
 

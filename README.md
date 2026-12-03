@@ -1,15 +1,25 @@
 # SSH Séance
 
-A resurrection of [SSHTron](https://github.com/zachlatta/sshtron) (2016, Go, MIT), the multiplayer Tron lightcycle game you play over `ssh`, rewritten from scratch in TypeScript for Kiroween 2026.
+A resurrection of [SSHTron](https://github.com/zachlatta/sshtron) (2016, Go, MIT, last push 2023-07-17), the multiplayer Tron lightcycle game you play over `ssh`, rewritten from scratch in TypeScript for Kiroween 2026 (category: Resurrection).
 
-Same engine, two doors:
+**Play it: https://run58669-maker.github.io/ssh-seance/** (a keyboard is needed; nothing to install)
 
-- **Web door (the product):** play in the browser, one human against three bots, no install (link coming when it is deployed).
-- **SSH door (local demo, stretch goal, not built yet):** a local server on `127.0.0.1:2222` for up to four players, who join between rounds. There is no `npm start` yet.
+What is brought back is the idea: a game that lives entirely inside a 28-line terminal frame. Here that frame runs in a browser tab.
 
-Crash and you come back as a ghost that replays your last seconds. The living have to steer around you.
+## How to play
 
-Status (2026-11-26): scope shrunk to the browser game plus a local SSH demo. Spec v2 is in `.kiro/specs/seance/` with the plan and its two gates: a playable web loop on the evening of 12/2 and a feature freeze on the evening of 12/3; if the first gate is missed, the project stops. The project skeleton, engine types, the seeded generator and spawning are in. The game itself is not playable yet.
+- One human against three bots on a walled board. The first heading key starts the round.
+- Steer with `W` `A` `S` `D`, the arrow keys, or `h` `j` `k` `l`. You cannot reverse into yourself.
+- Touch a wall, a trail or a ghost and you are out. The last rider alive wins the round; the next round starts by itself after 3 seconds.
+- `r` starts a new round at any time.
+- **Ghosts:** crash and you come back as a ghost that replays your last moves, over and over, until the round ends. Ghost cells block the living, so the survivors have to steer around the dead.
+
+## Two doors, one built
+
+- **Web door (the product):** the link above. The engine runs in the page and the ANSI frame is converted to HTML; nothing is drawn on a canvas.
+- **SSH door: not built.** It was planned as a local demo on `127.0.0.1:2222` and was the first thing to be cut (tasks 11.1 to 11.3). Its key parser (`src/ssh/keys.ts`) and seating logic (`src/ssh/seat.ts`) are written and tested; there is no server and no `npm start`.
+
+Status (2026-12-03, feature freeze): the browser game is public and playable with ghosts. 13 test files, 247 tests pass. Cut: the SSH door (11.1 to 11.3), the three property-test tasks reserved for Kiro (4.4, 6.1, 8.2) and the Kiro wake kit (1.2). Reasons are in `.kiro/specs/seance/tasks.md`.
 
 ## Develop
 
@@ -48,8 +58,21 @@ npm run lint      # includes the module-boundary rules from .kiro/steering/tech.
 | Task 9.1 SSH key parser `src/ssh/keys.ts` (`parseKeys`: letters, arrow sequences, q and Ctrl+C) and its table test | Claude, not run in Kiro: Kiro had the first try until 12/2 11:03 and was not opened in that time |
 | Task 9.2 SSH seats `src/ssh/seat.ts` (`seatSpecs` and `seatRiders`: humans first, bots fill the four slots) and its tests | Claude, not run in Kiro |
 | Task 3.3 `spawnRiders` throws RangeError for 0 or more than 4 specs (`src/engine/spawn.ts`) and its tests | Claude, not run in Kiro: Kiro had the first try until 12/2 15:03 and was not opened in that time |
-| Hook `.kiro/hooks/engine-tests.kiro.hook` | Claude, not run in Kiro |
+| Task 1.3 hook `.kiro/hooks/engine-tests.kiro.hook` | Claude, not run in Kiro |
+| Task 12.1 this README (how to play, what was cut, "How Kiro was used") | Claude, not run in Kiro |
 
-Tasks run in Kiro will be added here with their execution ids as they happen.
+Kiro executed two tasks, 3.1 and 3.2, both on 2026-11-22. No other task was run in Kiro.
+
+## How Kiro was used
+
+**Spec-driven development.** The project started from a Kiro spec in `.kiro/specs/seance/`: requirements in EARS form, a design, and a task list. Spec v1 was reviewed and rewritten as v2 on 2026-11-26 (by Claude) when the scope was cut from a public SSH server to a browser game. Tasks 3.1 (`spawn.ts`) and 3.2 (`newGame`, `newRound`) were started from Kiro's spec view; `tasks.meta.json` holds their execution ids (3fe4e2d3…, b14e4262…). Their output was reviewed against the task's "Done when" paragraph and committed unchanged. Compared with prompting freely, the difference we saw was in review: each task had one paragraph to check the result against, so a change could be accepted or rejected against written criteria. Every other task was written by Claude from the same task list, and the table above says so row by row. Kiro was opened only when the one PC this was built on had enough free memory, which was rare; that is the reason the record is short.
+
+**Steering.** `.kiro/steering/product.md` and `.kiro/steering/tech.md` are always included. They fix the module boundaries (the engine imports nothing outside `src/engine/`), the invariants (pure seeded engine, one renderer for both doors, a frame of exactly 28 lines of 62 cells) and what a Kiro task may run: only `vitest`, `tsc` and `eslint`, no installs, no git, no edits outside the task's files.
+
+**Agent hooks.** `.kiro/hooks/engine-tests.kiro.hook` runs the engine, bots and render tests when a TypeScript file in those folders is saved. It was written by Claude and its command was run by hand (it passes). It was never seen firing inside Kiro, because Kiro was not opened after the hook was added.
+
+**Property-based testing.** The design lists five properties, P1 to P5. The tasks that test them (4.4 for P1, P2 and P5; 6.1 for P3; 8.2 for P4) were reserved for Kiro so that Kiro's record would be real, with the rule that they are cut if Kiro cannot run before 2026-12-03 15:03. Kiro could not run, so all five are cut: Kiro executed none of them and Claude did not write them. `fast-check` is used in one place only, the tests of the seeded generator (`src/engine/rng.test.ts`, task 2.2, written by Claude).
+
+**MCP and Kiro powers:** not used.
 
 This is a clean-room rewrite; no code from the original is used. MIT licensed.
